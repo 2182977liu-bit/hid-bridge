@@ -1,0 +1,16 @@
+# ESP-IDF 构建产物
+build/
+sdkconfig
+sdkconfig.old
+
+# 组件管理器下载的依赖（依赖版本记录在 dependencies.lock 里）
+managed_components/
+
+# 主机端单元测试的可执行文件
+test/test_main
+
+# 编辑器与系统文件
+.vscode/
+.idea/
+.DS_Store
+*.swp

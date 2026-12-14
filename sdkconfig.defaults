@@ -1,0 +1,20 @@
+# ESP-IDF 默认配置。
+# 这里的每一行都会在首次构建时写进 sdkconfig，之后可以用 idf.py menuconfig 修改。
+
+# —— 蓝牙：只用 BLE，关闭经典蓝牙（省内存）——
+CONFIG_BT_ENABLED=y
+CONFIG_BT_BLUEDROID_ENABLED=y
+CONFIG_BT_BLE_ENABLED=y
+CONFIG_BT_BLE_42_FEATURES_SUPPORTED=y
+
+# —— USB Host：允许接 USB 集线器，方便同时插键鼠两把接收器 ——
+CONFIG_USB_HOST_HUBS_SUPPORTED=y
+
+# —— 系统：主任务栈加大（Web 服务 + JSON 解析比较吃栈）——
+CONFIG_ESP_MAIN_TASK_STACK_SIZE=8192
+
+# —— FreeRTOS 调度频率 1000Hz，让延时精度到 1ms，触摸报告更及时 ——
+CONFIG_FREERTOS_HZ=1000
+
+# —— 分区表：用带 NVS 的单应用大分区，映射表存在 NVS 里 ——
+CONFIG_PARTITION_TABLE_SINGLE_APP_LARGE=y

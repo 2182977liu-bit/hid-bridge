@@ -1,0 +1,6 @@
+## IDF 组件管理器清单：声明本工程依赖的外部组件
+dependencies:
+  idf: ">=5.5"
+  # USB Host HID 驱动。ESP-IDF v5.4 之后这个驱动从主仓库移到了组件注册表，
+  # 构建时会自动从 components.espressif.com 下载。
+  usb_host_hid: "^1.0.1"
